@@ -19,9 +19,20 @@ Scan the QR code with Expo Go (Android) or the camera app (iPhone). Phone and la
 
 After pulling, run `npm install` again if package.json changed.
 
+## Changing the data
+
+Edit `data/products.csv` (see `data/README.md`), then:
+
+```
+node scripts/check-products.mjs
+node scripts/build-app-data.mjs
+```
+
+The second one updates the data inside the app. Commit everything it changes.
+
 ## Folders
 
 - `app` - the mobile app
-- `data` - products.csv and package photos
-- `scripts` - script to check the csv
+- `data` - products.csv, package photos and drafts
+- `scripts` - check the csv and build the app data
 - `docs` - test notes

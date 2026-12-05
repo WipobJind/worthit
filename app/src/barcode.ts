@@ -11,3 +11,13 @@ export function hasValidCheckDigit(code: string): boolean {
   });
   return (10 - (sum % 10)) % 10 === checkDigit;
 }
+
+// barcodes to try when looking a product up.
+// some phones read a 12 digit UPC-A, others add a 0 in front to make it 13 digits
+export function barcodeVariants(code: string): string[] {
+  const clean = code.trim();
+  const variants = [clean];
+  if (clean.length === 12) variants.push(`0${clean}`);
+  if (clean.length === 13 && clean.startsWith('0')) variants.push(clean.slice(1));
+  return variants;
+}
