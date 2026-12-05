@@ -1,10 +1,16 @@
-// product screen: picture, price and nutrition
+// product screen: picture, nutrition, price, and how it ranks against similar products
+// only protein per baht is ranked for now, the other preferences come next
 
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { Button, Card, ProductImage } from '../../components/ui';
-import { CATEGORY_LABELS, findProduct, per100g, Product } from '../../products';
+import { Button, Card, Chip, ProductImage } from '../../components/ui';
+import { usePreferences } from '../../preferences';
+import { CATEGORY_LABELS, findProduct, per100g, Product, productsInCategory } from '../../products';
+import { formatRankValue, PreferenceId, PREFERENCE_IDS, PREFERENCES, rankProducts } from '../../ranking';
 import { colors } from '../../theme';
+
+// preferences that already show a ranking
+const READY: PreferenceId[] = ['proteinPerBaht'];
 
 export default function ProductScreen() {
   const params = useLocalSearchParams<{ barcode: string }>();
@@ -26,6 +32,8 @@ export default function ProductScreen() {
     <ScrollView contentContainerStyle={styles.content} contentInsetAdjustmentBehavior="automatic">
       <ProductHeader product={product} />
       <NutritionCard product={product} />
+      <PreferenceCard />
+      <RankingCard product={product} />
     </ScrollView>
   );
 }
@@ -85,6 +93,106 @@ function NutritionCard({ product }: { product: Product }) {
           </View>
         );
       })}
+    </Card>
+  );
+}
+
+function PreferenceCard() {
+  const { choice, setChoice } = usePreferences();
+
+  return (
+    <Card title="What matters to you?">
+      <View style={styles.chipRow}>
+        {PREFERENCE_IDS.map((id) => (
+          <Chip key={id} label={PREFERENCES[id].label} selected={choice === id} onPress={() => setChoice(id)} />
+        ))}
+      </View>
+    </Card>
+  );
+}
+
+function RankingCard({ product }: { product: Product }) {
+  const { choice } = usePreferences();
+  const router = useRouter();
+
+  if (!product.category) {
+    return (
+      <Card title="Ranking">
+        <Text style={styles.muted}>This product has no category yet, so we can't compare it with others.</Text>
+      </Card>
+    );
+  }
+
+  if (!READY.includes(choice)) {
+    return (
+      <Card title="How it ranks">
+        <Text style={styles.muted}>Not ready yet.</Text>
+      </Card>
+    );
+  }
+
+  const categoryLabel = CATEGORY_LABELS[product.category].toLowerCase();
+  const ranking = rankProducts(productsInCategory(product.category), choice);
+  const mine = ranking.items.find((item) => item.product.barcode === product.barcode);
+  const choiceLabel = PREFERENCES[choice].label.toLowerCase();
+
+  let summary;
+  if (!mine) {
+    summary = (
+      <Text style={styles.muted}>
+        We can't rank this product for {choiceLabel} because some of its data is missing.
+      </Text>
+    );
+  } else {
+    summary = (
+      <View style={styles.summary}>
+        <Text style={styles.bigRank}>#{mine.rank}</Text>
+        <View style={styles.flex}>
+          <Text style={styles.summaryText}>
+            of {ranking.items.length} {categoryLabel} products for {choiceLabel}
+          </Text>
+          <Text style={styles.small}>{formatRankValue(choice, mine.value)}</Text>
+        </View>
+      </View>
+    );
+  }
+
+  return (
+    <Card title="How it ranks">
+      {summary}
+
+      {ranking.items.map((item) => {
+        const isThis = item.product.barcode === product.barcode;
+        return (
+          <Pressable
+            key={item.product.barcode}
+            disabled={isThis}
+            onPress={() => router.push(`/product/${item.product.barcode}`)}
+            style={({ pressed }) => [styles.rankRow, isThis && styles.rankRowThis, pressed && styles.pressed]}
+          >
+            <Text style={styles.rankNumber}>{item.rank}</Text>
+            <ProductImage barcode={item.product.barcode} size={44} />
+            <View style={styles.flex}>
+              <Text style={styles.rankName} numberOfLines={2}>
+                {item.product.name}
+              </Text>
+              <Text style={styles.small}>{formatRankValue(choice, item.value)}</Text>
+            </View>
+          </Pressable>
+        );
+      })}
+
+      {ranking.notRanked.length > 0 ? (
+        <Text style={styles.small}>
+          Not ranked because of missing data: {ranking.notRanked.map((p) => p.name).join(', ')}
+        </Text>
+      ) : null}
+
+      <Text style={styles.small}>
+        {choice === 'proteinPerBaht'
+          ? `Compared with other ${categoryLabel} products: grams of protein in the pack divided by the price.`
+          : `Compared with other ${categoryLabel} products, per 100 g.`}
+      </Text>
     </Card>
   );
 }
@@ -162,5 +270,54 @@ const styles = StyleSheet.create({
     color: colors.text,
     fontSize: 15,
     fontVariant: ['tabular-nums'],
+  },
+  chipRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  summary: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    backgroundColor: colors.primaryLight,
+    borderRadius: 12,
+    padding: 12,
+  },
+  bigRank: {
+    fontSize: 36,
+    fontWeight: '800',
+    color: colors.primary,
+  },
+  summaryText: {
+    fontSize: 15,
+    color: colors.text,
+    fontWeight: '600',
+  },
+  flex: {
+    flex: 1,
+  },
+  rankRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    padding: 8,
+    borderRadius: 10,
+  },
+  rankRowThis: {
+    backgroundColor: colors.primaryLight,
+  },
+  rankNumber: {
+    width: 22,
+    textAlign: 'center',
+    fontWeight: '700',
+    color: colors.muted,
+  },
+  rankName: {
+    fontSize: 14,
+    color: colors.text,
+  },
+  pressed: {
+    opacity: 0.6,
   },
 });

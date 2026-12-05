@@ -1,10 +1,11 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { PreferenceProvider } from '../preferences';
 import { colors } from '../theme';
 
 export default function RootLayout() {
   return (
-    <>
+    <PreferenceProvider>
       <StatusBar style="dark" />
       <Stack
         screenOptions={{
@@ -20,6 +21,6 @@ export default function RootLayout() {
         <Stack.Screen name="product/[barcode]" options={{ title: 'Product' }} />
         <Stack.Screen name="enter" options={{ title: 'Type barcode' }} />
       </Stack>
-    </>
+    </PreferenceProvider>
   );
 }
