@@ -2,6 +2,7 @@
   "expo": {
     "name": "WorthIt",
     "slug": "worthit",
+    "scheme": "worthit",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -29,7 +30,8 @@
           "microphonePermission": false,
           "recordAudioAndroid": false
         }
-      ]
+      ],
+      "expo-router"
     ]
   }
 }
