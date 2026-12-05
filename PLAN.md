@@ -8,7 +8,7 @@
 | Jakawat Wongcharuen | Barcode scanning and app | Barcode scanning, app screens, testing on phones |
 | Napatra Hanwari | Ranking system | Ranking and comparison by user preference |
 
-All three collect CP product data into one shared CSV file in the GitHub repository. Each product is checked by a second person before it is used.
+All three collect CP product data into one shared CSV file in the GitHub repository. Each product needs a barcode, name, category, weight, price and the nutrition values from the package.
 
 ## Tools
 
@@ -53,7 +53,7 @@ Weeks 1 to 6 are before midterm. Exam periods are not included.
 ### Week 6: Testing the core system
 - Test the full flow on Android and iPhone
 - Fix bugs
-- Reach 30 to 50 verified products
+- Reach 30 to 50 products with full data
 
 ### Week 7: Review and new function 1
 - Review the core system with the advisor

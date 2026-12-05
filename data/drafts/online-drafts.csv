@@ -1,0 +1,31 @@
+barcode,product_name,category,net_weight_g,price_baht,calories_kcal,protein_g,fat_g,carbohydrate_g,sugar_g,sodium_mg,source,still_needed,notes
+8858684518647,ข้าวผัดต้มยำกุ้ง (ตรา อีซี่ ช้อยส์),ready-to-eat,205,49,390,,10,,9,970,"ALL Online package artwork (summary box); name, weight, price: ALL Online item 360675","protein, carbs",protein and carbs too blurry
+,ข้าวขาหมูคากิและไข่พะโล้ (ตรา ซีพี),ready-to-eat,340,59,520,,14,,9,1190,"ALL Online front summary box; CP site 1766 says chilled 2-6C; name, weight, price: ALL Online item 345900","barcode, protein, carbs",
+,ข้าวหมูแดงและไข่ต้ม (ตรา ซีพี),ready-to-eat,295,80,430,,5,,10,950,"ALL Online front summary box; name, weight, price: ALL Online item 349172","barcode, protein, carbs","normal price 80, on sale online for 59"
+,เส้นหมี่ก๋วยเตี๋ยวเรือหมูชีวา (ตรา ซีพี),ready-to-eat,310,59,300,,9,,9,1520,"ALL Online front summary box; name, weight, price: ALL Online item 356566","barcode, protein, carbs",
+8858684525614,น้ำตกหมูย่าง (ตรา อีซี่โก),ready-to-eat,120,39,,,,,,,"barcode: ALL Online photo; name, weight, price: ALL Online item 330120",nutrition,"no nutrition table in photo; out of stock online on 5 Dec 2026"
+8858684529148,เนื้อโคขุนพริกไทยดำและข้าวผัดสไตล์ญี่ปุ่น (ตรา เชฟแคร์ส),ready-to-eat,225,69,,,,,,,"barcode: ALL Online photo; name, weight, price: ALL Online item 357041",nutrition,"label too small to read; page removed from ALL Online by 5 Dec 2026"
+,ข้าวคลุกน้ำพริกลงเรือและหมูหวาน (ตรา เชฟแคร์ส),ready-to-eat,260,49,,,,,,,"ALL Online; name, weight, price: ALL Online item 589576","barcode, nutrition","barcode and label blurry (looks like 390 kcal, fat 5 g, sodium 1070 mg)"
+,ตันตันเมี่ยน บะหมี่แห้งหมูสับหม่าล่า (ตรา อีซี่โก),ready-to-eat,290,59,,,,,,,"ALL Online; name, weight, price: ALL Online item 347405","barcode, nutrition",only a food photo online
+,เกี๊ยวน้ำและหมูแดง (ตรา ซีพี),ready-to-eat,310,49,,,,,,,"ALL Online; name, weight, price: ALL Online item 327298","barcode, nutrition","Open Food Facts has a 320 g version (8858684519033), this one is 310 g"
+,ข้าวไก่เทอริยากิ (ตรา ซีพี),frozen,320,87,490,,8,,14,1110,"CP official site product 797 (summary only); name, weight, price: ALL Online item 503198","barcode, protein, carbs",CP site says chilled 0-4C but ALL Online sells it as frozen
+,บะหมี่เกี๊ยวกุ้ง (ตรา ซีพี),frozen,226,69,,,,,,,"ALL Online; name, weight, price: ALL Online item 503197","barcode, nutrition",
+,เกี๊ยวกุ้งต้มยำ (ตรา ซีพี),frozen,143,69,,,,,,,"ALL Online; name, weight, price: ALL Online item 503203","barcode, nutrition","CP site product 1809 has no nutrition; out of stock online on 5 Dec 2026"
+,ข้าวอบธัญพืชและไก่ (ตรา ซีพี บาลานซ์),frozen,210,67,280,,,,,,"ALL Online front (kcal only); name, weight, price: ALL Online item 492797","barcode, protein, carbs, fat, sugar, sodium","CP site lists 180 g, ALL Online says 210 g"
+,ข้าวหน้าเนื้อสไตล์ญี่ปุ่น (ตรา ซีพี),,230,87,370,,9,,5,510,"ALL Online front summary box; name, weight, price: ALL Online item 586593","barcode, protein, carbs, category","shelf life 365 days, so probably frozen"
+,ข้าวเหนียวหมูย่าง (ตรา ซีพี),ready-to-eat,140,30,330,,10,,8,510,"ALL Online front summary box (new recipe pack); name, weight, price: ALL Online item 572118","barcode, protein, carbs","Open Food Facts has old recipe versions (8851351384231 120 g, 8851351383494 180 g), numbers differ"
+8858684510849,โจ๊กใส่ไข่และหมูดำคูโรบูตะทรงเครื่อง (ตรา ซีพี),ready-to-eat,400,45,,,,,,,"barcode: Open Food Facts; name, weight, price: ALL Online item 333927","nutrition, barcode check","Open Food Facts label (2022) per 100 g: 60 kcal, protein 4, fat 1.5, carbs 8, sugar <1, sodium 260 mg; pack is now 50 g bigger so check the current label"
+8850653180626,ข้าวคั่วกลิ้งปลา (ตรา เอเอ),frozen,210,57,,,,,,,"barcode: ALL Online photo; name, weight, price: ALL Online item 492800",nutrition,made by CPF; no nutrition in photo
+8850653180633,ข้าวแกงเหลืองปลาและสับปะรด (ตรา เอเอ),frozen,240,57,,,,,,,"barcode: ALL Online photo; name, weight, price: ALL Online item 492801",nutrition,made by CPF; no nutrition in photo
+,ไก่สับปรุงสุก (ตรา อีซี่คิทเช่น),frozen,120,35,,,,,,,"ALL Online; name, weight, price: ALL Online item 543681","barcode, nutrition",
+,หมูสับปรุงสุก (ตรา อีซี่คิทเช่น),frozen,100,39,,,,,,,"ALL Online; name, weight, price: ALL Online item 543682","barcode, nutrition",
+,นักเก็ตสติ๊กไก่ผสมข้าวโพด (ตรา ซีพี),frozen,200,80,,,,,,,"ALL Online; name, weight, price: ALL Online item 492807","barcode, nutrition",
+8859205300888,ปลาแซลมอนย่างซอสเทอริยากิ 1 ชิ้น (ตรา อีซี่โก),frozen,65,,130,12,6,7,4,290,"Open Food Facts label photo (checked); name, weight, price: ALL Online item 518996",price,ALL Online sells pack of 3 for 205 baht; single price from store
+8850554152111,โบโลน่าพริก (ตรา ซีพี),ready-to-eat,135,37,,,,,,,"barcode: ALL Online photo; name, weight, price: ALL Online item 324606",nutrition,chilled 2-6C; nutrition not on front
+8850554151022,โบโลน่าคลาสสิก (ตรา ซีพี),ready-to-eat,135,37,,,,,,,"barcode: ALL Online photo; name, weight, price: ALL Online item 324609",nutrition,chilled 2-6C; nutrition not on front
+8850554827637,มินิค็อกเทล (ตรา ซีพี),ready-to-eat,120,43,,,,,,,"barcode: ALL Online photo; name, weight, price: ALL Online item 375870",nutrition,chilled 2-6C; nutrition not on front
+8851351382374,ข้าวหมูย่างเกลือ (ตรา อีซี่โก),,250,,540,14,20,78,1,640,Open Food Facts label photo (clear),"price, category",not on ALL Online
+8851351380783,ข้าวไข่เจียวกุ้ง (ตรา อีซี่โก),,240,,440,16,14,63,1,570,Open Food Facts label photo,"price, category",typed numbers on Open Food Facts differ - recipe may have changed; not on ALL Online
+8850653671476,ข้าวผัดกะเพราหมู (ตรา อีซี่ ช้อยส์),,280,,500,17,12,81,5,1050,Open Food Facts label photo,"price, category",typed numbers on Open Food Facts differ - recipe may have changed; not on ALL Online
+8850653197303,นักเก็ตไก่มินิ (ตรา ซีพี),,200,,540,24,36,32,0,760,Open Food Facts label photo (checked),"price, category","sugar ""less than 1 g""; not on ALL Online; label was per 100 g, changed to whole pack"
+8858684519033,เกี๊ยวน้ำกุ้งหมูและหมูแดง (ตรา ซีพี),,320,,210,17,7,20,5,1250,Open Food Facts label photo (2024),"price, category",ALL Online now sells a 310 g version; not on ALL Online

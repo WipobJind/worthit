@@ -3,12 +3,12 @@
 
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { parseCsv } from './csv.mjs';
 
 const COLUMNS = [
   'barcode',
   'product_name',
   'category',
-  'image_url',
   'net_weight_g',
   'price_baht',
   'calories_kcal',
@@ -17,15 +17,9 @@ const COLUMNS = [
   'carbohydrate_g',
   'sugar_g',
   'sodium_mg',
-  'basis',
-  'serving_size_g',
-  'data_source',
-  'entered_by',
-  'verified_by',
-  'last_verified_date',
+  'source',
 ];
 const CATEGORIES = ['frozen', 'ready-to-eat'];
-const BASES = ['per_serving', 'per_pack'];
 const NUTRIENTS = ['calories_kcal', 'protein_g', 'fat_g', 'carbohydrate_g', 'sugar_g', 'sodium_mg'];
 
 const file = process.argv[2] ?? fileURLToPath(new URL('../data/products.csv', import.meta.url));
@@ -52,11 +46,6 @@ if (header.join(',') !== COLUMNS.join(',')) {
 
 const seenBarcodes = new Map();
 let productCount = 0;
-let verifiedCount = 0;
-const now = new Date();
-const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
-  .map((n) => String(n).padStart(2, '0'))
-  .join('-');
 
 for (const { line, values } of records.slice(1)) {
   const err = (msg) => errors.push(`line ${line}: ${msg}`);
@@ -94,10 +83,6 @@ for (const { line, values } of records.slice(1)) {
     err(`category should be frozen or ready-to-eat, got "${row.category}"`);
   }
 
-  if (row.image_url && !/^https?:\/\//.test(row.image_url)) {
-    err('image_url should start with https://');
-  }
-
   const netWeight = positiveNumber(row, 'net_weight_g', err);
   positiveNumber(row, 'price_baht', err);
 
@@ -112,18 +97,8 @@ for (const { line, values } of records.slice(1)) {
     }
   }
 
-  // grams that the nutrition values are for
-  let grams = null;
-  if (!BASES.includes(row.basis)) {
-    err(`basis should be per_pack or per_serving, got "${row.basis}"`);
-  } else if (row.basis === 'per_serving') {
-    grams = positiveNumber(row, 'serving_size_g', err);
-    if (grams !== null && netWeight !== null && grams > netWeight) {
-      err('serving_size_g is bigger than net_weight_g');
-    }
-  } else {
-    grams = netWeight;
-  }
+  // nutrition is always for the whole pack
+  const grams = netWeight;
 
   // numbers that can't be right
   const p = n.protein_g;
@@ -145,34 +120,11 @@ for (const { line, values } of records.slice(1)) {
     }
   }
 
-  if (!row.data_source) err('data_source is empty');
-  if (!row.entered_by) err('entered_by is empty');
-
-  // checked by a second person
-  if (row.verified_by) {
-    let ok = true;
-    if (row.verified_by.toLowerCase() === row.entered_by.toLowerCase()) {
-      err('verified_by has to be a different person from entered_by');
-      ok = false;
-    }
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(row.last_verified_date) || !isRealDate(row.last_verified_date)) {
-      err(`last_verified_date should look like 2026-11-30, got "${row.last_verified_date}"`);
-      ok = false;
-    } else if (row.last_verified_date > today) {
-      err('last_verified_date is in the future');
-      ok = false;
-    }
-    if (ok) verifiedCount++;
-  } else if (row.last_verified_date) {
-    err('has last_verified_date but no verified_by');
-  }
 }
 
 for (const e of errors) console.log(`ERROR   ${e}`);
 for (const w of warnings) console.log(`WARNING ${w}`);
-console.log(
-  `\n${productCount} products, ${verifiedCount} verified. ${errors.length} errors, ${warnings.length} warnings.`,
-);
+console.log(`\n${productCount} products. ${errors.length} errors, ${warnings.length} warnings.`);
 process.exit(errors.length ? 1 : 0);
 
 function fail(message) {
@@ -197,11 +149,6 @@ function positiveNumber(row, name, err) {
   return Number(value);
 }
 
-function isRealDate(s) {
-  const d = new Date(`${s}T00:00:00Z`);
-  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
-}
-
 // same as app/src/barcode.ts
 function hasValidCheckDigit(code) {
   const digits = code.split('').map(Number);
@@ -211,51 +158,4 @@ function hasValidCheckDigit(code) {
     sum += i % 2 === 0 ? digit * 3 : digit;
   });
   return (10 - (sum % 10)) % 10 === checkDigit;
-}
-
-// simple csv reader, handles "quoted, values"
-// returns [{ line, values }]
-function parseCsv(input) {
-  const result = [];
-  let values = [];
-  let field = '';
-  let inQuotes = false;
-  let line = 1;
-  let startLine = 1;
-
-  const endRow = () => {
-    values.push(field);
-    if (values.length > 1 || values[0].trim() !== '') result.push({ line: startLine, values });
-    values = [];
-    field = '';
-  };
-
-  for (let i = 0; i < input.length; i++) {
-    const ch = input[i];
-    if (inQuotes) {
-      if (ch === '"' && input[i + 1] === '"') {
-        field += '"';
-        i++;
-      } else if (ch === '"') {
-        inQuotes = false;
-      } else {
-        if (ch === '\n') line++;
-        field += ch;
-      }
-    } else if (ch === '"') {
-      inQuotes = true;
-    } else if (ch === ',') {
-      values.push(field);
-      field = '';
-    } else if (ch === '\n' || ch === '\r') {
-      if (ch === '\r' && input[i + 1] === '\n') i++;
-      endRow();
-      line++;
-      startLine = line;
-    } else {
-      field += ch;
-    }
-  }
-  if (field !== '' || values.length > 0) endRow();
-  return result;
 }
