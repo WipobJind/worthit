@@ -5,7 +5,7 @@
 import data from './data/products.json';
 import { barcodeVariants } from './barcode';
 
-export type Category = 'frozen' | 'ready-to-eat';
+export type Category = 'frozen' | 'ready-to-eat' | 'drink';
 
 // nutrition is for the whole pack
 export type Product = {
@@ -26,6 +26,7 @@ export type Product = {
 export const CATEGORY_LABELS: Record<Category, string> = {
   'ready-to-eat': 'Ready-to-eat',
   frozen: 'Frozen',
+  drink: 'Drink',
 };
 
 export const products = data as Product[];

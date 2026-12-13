@@ -19,7 +19,7 @@ const COLUMNS = [
   'sodium_mg',
   'source',
 ];
-const CATEGORIES = ['frozen', 'ready-to-eat'];
+const CATEGORIES = ['frozen', 'ready-to-eat', 'drink'];
 const NUTRIENTS = ['calories_kcal', 'protein_g', 'fat_g', 'carbohydrate_g', 'sugar_g', 'sodium_mg'];
 
 const file = process.argv[2] ?? fileURLToPath(new URL('../data/products.csv', import.meta.url));
@@ -80,11 +80,13 @@ for (const { line, values } of records.slice(1)) {
   if (!row.product_name) err('product_name is empty');
 
   if (!CATEGORIES.includes(row.category)) {
-    err(`category should be frozen or ready-to-eat, got "${row.category}"`);
+    err(`category should be ${CATEGORIES.join(', ')}, got "${row.category}"`);
   }
 
   const netWeight = positiveNumber(row, 'net_weight_g', err);
-  positiveNumber(row, 'price_baht', err);
+  // no price yet is ok (check it in store), the product just isn't in "protein per baht"
+  if (row.price_baht === '') warn('price_baht is empty, check it in store');
+  else positiveNumber(row, 'price_baht', err);
 
   const n = {};
   for (const name of NUTRIENTS) {

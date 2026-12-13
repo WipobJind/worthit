@@ -4,7 +4,7 @@ Data found online on 30 Nov 2026. Nothing here is verified. Don't copy a row int
 
 ## online-drafts.csv
 
-30 CP / 7-Eleven products that are still missing something. The 10 complete ones (barcode, picture, price, all nutrition) were moved to `products.csv` on 30 Nov 2026.
+43 CP / 7-Eleven products that are still missing something. 14 non-CP or newer meals (Creator, Meat Zero, Vg4love, Reo's Deli, Alfredo, BKP, Sipso, Jade Dragon) were added from ALL Online on 6 Dec 2026; most only show the front summary box (no protein or carbs). The 10 complete ones (barcode, picture, price, all nutrition) were moved to `products.csv` on 30 Nov 2026. ข้าวหมูย่างเกลือ was moved on 5 Dec 2026 without a price.
 
 Same columns as `products.csv` plus two extra:
 

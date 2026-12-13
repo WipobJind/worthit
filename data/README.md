@@ -15,9 +15,9 @@ node scripts/build-app-data.mjs
 
 - barcode - all the digits under the barcode
 - product_name - name on the package, Thai is ok
-- category - `frozen` or `ready-to-eat`
+- category - `frozen`, `ready-to-eat` or `drink`. Drinks are compared only with drinks. For drinks put the ml in net_weight_g (close enough, milk is about 1 g per ml)
 - net_weight_g - weight of the whole pack
-- price_baht - shelf price. If ALL Online shows a sale, use the normal (crossed-out) price. Last checked on ALL Online 5 Dec 2026
+- price_baht - shelf price. If ALL Online shows a sale, use the normal (crossed-out) price. Last checked on ALL Online 5 Dec 2026. If it's not on ALL Online we took it from review posts (Lemon8, Pantip) or a supermarket site, and `source` says which and how old. Check those in store when you can. Leave it empty if we don't have it yet, the product still shows but isn't in "protein per baht"
 - calories_kcal, protein_g, fat_g, carbohydrate_g, sugar_g, sodium_mg - numbers only, for the **whole pack**. If the label is per serving, multiply it out (e.g. label per 100 g, pack is 200 g, so x2). Leave empty if it's not on the label
 - source - where you got it, e.g. `package photo` or `ALL Online`. Can leave empty, but it helps if someone asks where a number came from
 
@@ -43,7 +43,7 @@ It makes `app/src/data/products.json` (the products) and `app/src/productImages.
 
 If we don't have the barcode yet the file is named `allonline-<item number>.jpg`. The app skips these. Rename it to the barcode when we get it.
 
-Most pictures come from ALL Online or Open Food Facts, so they're not ours. Fine for testing, but replace them with our own photos before real users.
+Most pictures come from ALL Online, Lotus's or Open Food Facts (people's phone photos, cropped to the package), so they're not ours. Fine for testing, but replace them with our own photos before real users.
 
 ## Checking
 
