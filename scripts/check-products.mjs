@@ -19,7 +19,7 @@ const COLUMNS = [
   'sodium_mg',
   'source',
 ];
-const CATEGORIES = ['frozen', 'ready-to-eat', 'drink'];
+const CATEGORIES = ['meal', 'drink'];
 const NUTRIENTS = ['calories_kcal', 'protein_g', 'fat_g', 'carbohydrate_g', 'sugar_g', 'sodium_mg'];
 
 const file = process.argv[2] ?? fileURLToPath(new URL('../data/products.csv', import.meta.url));

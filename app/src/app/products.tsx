@@ -6,7 +6,7 @@ import { ProductImage } from '../components/ui';
 import { CATEGORY_LABELS, Category, Product, useProducts } from '../products';
 import { colors } from '../theme';
 
-const ORDER: Category[] = ['ready-to-eat', 'frozen', 'drink'];
+const ORDER: Category[] = ['meal', 'drink'];
 
 export default function ProductsScreen() {
   const router = useRouter();

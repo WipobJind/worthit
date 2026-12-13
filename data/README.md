@@ -15,7 +15,7 @@ node scripts/build-app-data.mjs
 
 - barcode - all the digits under the barcode
 - product_name - name on the package, Thai is ok
-- category - `frozen`, `ready-to-eat` or `drink`. Drinks are compared only with drinks. For drinks put the ml in net_weight_g (close enough, milk is about 1 g per ml)
+- category - `meal` (frozen or ready-to-eat food) or `drink`. Meals are compared only with meals, drinks only with drinks. For drinks put the ml in net_weight_g (close enough, milk is about 1 g per ml)
 - net_weight_g - weight of the whole pack
 - price_baht - shelf price. If ALL Online shows a sale, use the normal (crossed-out) price. Last checked on ALL Online 5 Dec 2026. If it's not on ALL Online we took it from review posts (Lemon8, Pantip) or a supermarket site, and `source` says which and how old. Check those in store when you can. Leave it empty if we don't have it yet, the product still shows but isn't in "protein per baht"
 - calories_kcal, protein_g, fat_g, carbohydrate_g, sugar_g, sodium_mg - numbers only, for the **whole pack**. If the label is per serving, multiply it out (e.g. label per 100 g, pack is 200 g, so x2). Leave empty if it's not on the label

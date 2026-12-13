@@ -15,7 +15,7 @@ Same columns as `products.csv` plus two extra:
 
 Prices are from ALL Online, checked again on 5 Dec 2026. Some are on sale online, so check the shelf price.
 
-Category is a guess from how the product is stored. Chilled (2-6C) = `ready-to-eat`, frozen (-18C) = `frozen`. Check the package.
+Category is `meal` for food (frozen or chilled) and `drink` for drinks.
 
 ## open-food-facts-cp.csv
 

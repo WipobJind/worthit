@@ -8,7 +8,7 @@ import { useSyncExternalStore } from 'react';
 import builtIn from './data/products.json';
 import { barcodeVariants } from './barcode';
 
-export type Category = 'frozen' | 'ready-to-eat' | 'drink';
+export type Category = 'meal' | 'drink';
 
 // nutrition is for the whole pack
 export type Product = {
@@ -27,8 +27,7 @@ export type Product = {
 };
 
 export const CATEGORY_LABELS: Record<Category, string> = {
-  'ready-to-eat': 'Ready-to-eat',
-  frozen: 'Frozen',
+  meal: 'Meal',
   drink: 'Drink',
 };
 

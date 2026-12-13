@@ -19,10 +19,10 @@ create table if not exists public.products (
   updated_at timestamptz not null default now()
 );
 
--- frozen, ready-to-eat or drink. set here (not in create table) so running this again updates it.
+-- meal or drink. set here (not in create table) so running this again updates it.
 alter table public.products drop constraint if exists products_category_check;
 alter table public.products add constraint products_category_check
-  check (category in ('frozen', 'ready-to-eat', 'drink'));
+  check (category in ('meal', 'drink'));
 
 -- the app can read products but can't change them.
 -- changes go through products.sql (made from products.csv) or the Supabase dashboard.

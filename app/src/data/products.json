@@ -72,7 +72,7 @@
   {
     "barcode": "8858684526871",
     "name": "ข้าวหมูกระเทียมไข่ดาว (ตรา อีซี่โก)",
-    "category": "ready-to-eat",
+    "category": "meal",
     "weightG": 250,
     "priceBaht": 49,
     "kcal": 390,
@@ -86,7 +86,7 @@
   {
     "barcode": "8858684527977",
     "name": "แกงเขียวหวานอกไก่และข้าวหอมมะลิ (ตรา เชฟแคร์ส)",
-    "category": "ready-to-eat",
+    "category": "meal",
     "weightG": 275,
     "priceBaht": 49,
     "kcal": 350,
@@ -100,7 +100,7 @@
   {
     "barcode": "8858684527229",
     "name": "ไก่ทิกก้ามาซาล่าและข้าวหุงขมิ้น (ตรา เชฟแคร์ส)",
-    "category": "ready-to-eat",
+    "category": "meal",
     "weightG": 290,
     "priceBaht": 69,
     "kcal": 480,
@@ -114,7 +114,7 @@
   {
     "barcode": "8859098701779",
     "name": "โดซิรัก ข้าวหมูเกาหลี (ตรา อีซี่โก บาย แฮปปี้เชฟ)",
-    "category": "ready-to-eat",
+    "category": "meal",
     "weightG": 300,
     "priceBaht": 65,
     "kcal": 440,
@@ -128,7 +128,7 @@
   {
     "barcode": "8859098701601",
     "name": "รามยอนซุปสไตล์เกาหลี (ตรา แฮปปี้เชฟ)",
-    "category": "ready-to-eat",
+    "category": "meal",
     "weightG": 355,
     "priceBaht": 59,
     "kcal": 420,
@@ -142,7 +142,7 @@
   {
     "barcode": "8859098701656",
     "name": "รามยอนชิคเก้นสไปซี่ครีมมี่ (ตรา แฮปปี้เชฟ)",
-    "category": "ready-to-eat",
+    "category": "meal",
     "weightG": 210,
     "priceBaht": 49,
     "kcal": 380,
@@ -156,7 +156,7 @@
   {
     "barcode": "8858684518470",
     "name": "สุกี้ไก่ขลุกขลิก (ตรา อีซี่ ช้อยส์)",
-    "category": "ready-to-eat",
+    "category": "meal",
     "weightG": 250,
     "priceBaht": 49,
     "kcal": 270,
@@ -170,7 +170,7 @@
   {
     "barcode": "8858684519071",
     "name": "ข้าวพะแนงอกไก่และทอดมัน (ตรา อีซี่ ช้อยส์)",
-    "category": "ready-to-eat",
+    "category": "meal",
     "weightG": 275,
     "priceBaht": 49,
     "kcal": 420,
@@ -184,7 +184,7 @@
   {
     "barcode": "8858684507320",
     "name": "สปาเก็ตตี้หอยลายผัดพริกเผา (ตรา อีซี่โก)",
-    "category": "ready-to-eat",
+    "category": "meal",
     "weightG": 210,
     "priceBaht": 55,
     "kcal": 340,
@@ -198,7 +198,7 @@
   {
     "barcode": "8858684511839",
     "name": "ข้าวแกงกะหรี่ญี่ปุ่นหมูคูโรบูตะ (ตรา ซีพี)",
-    "category": "frozen",
+    "category": "meal",
     "weightG": 290,
     "priceBaht": 65,
     "kcal": 410,
@@ -212,7 +212,7 @@
   {
     "barcode": "8850653797190",
     "name": "ข้าวกล้องต้มไก่ทรงเครื่อง (ตรา ซีพี บาลานซ์)",
-    "category": "frozen",
+    "category": "meal",
     "weightG": 300,
     "priceBaht": 67,
     "kcal": 150,
@@ -226,7 +226,7 @@
   {
     "barcode": "8851351385153",
     "name": "ข้าวไก่กระเทียม อิ่มคุ้ม (ตรา อีซี่โก)",
-    "category": "ready-to-eat",
+    "category": "meal",
     "weightG": 320,
     "priceBaht": 39,
     "kcal": 570,
@@ -240,7 +240,7 @@
   {
     "barcode": "8850653180121",
     "name": "ข้าวไก่ย่างถ่าน (ตรา อีซี่โก)",
-    "category": "ready-to-eat",
+    "category": "meal",
     "weightG": 205,
     "priceBaht": null,
     "kcal": 320,
@@ -254,7 +254,7 @@
   {
     "barcode": "8851351387935",
     "name": "ข้าวหอมมันปูกะเพราอกไก่ (ตรา อีซี่โก)",
-    "category": "ready-to-eat",
+    "category": "meal",
     "weightG": 270,
     "priceBaht": 59,
     "kcal": 460,
@@ -268,7 +268,7 @@
   {
     "barcode": "8858684508211",
     "name": "ข้าวปลาราดพริก (ตรา อีซี่ ช้อยส์)",
-    "category": "ready-to-eat",
+    "category": "meal",
     "weightG": 230,
     "priceBaht": 47,
     "kcal": 370,
@@ -282,7 +282,7 @@
   {
     "barcode": "8851351380813",
     "name": "ผัดซีอิ๊วหมู (ตรา อีซี่โก)",
-    "category": "ready-to-eat",
+    "category": "meal",
     "weightG": 250,
     "priceBaht": 45,
     "kcal": 520,
@@ -296,7 +296,7 @@
   {
     "barcode": "8851351386983",
     "name": "ข้าวซอยไก่ (ตรา อีซี่โก)",
-    "category": "ready-to-eat",
+    "category": "meal",
     "weightG": 415,
     "priceBaht": 59,
     "kcal": 440,
@@ -310,7 +310,7 @@
   {
     "barcode": "8851351388291",
     "name": "ข้าวหน้าปูอัดไข่หวานใส่กุ้ง ไข่กุ้ง และซอสสไปซี่มายองเนส (ตรา อีซี่โก)",
-    "category": "ready-to-eat",
+    "category": "meal",
     "weightG": 200,
     "priceBaht": 45,
     "kcal": 370,
@@ -324,7 +324,7 @@
   {
     "barcode": "8851351393356",
     "name": "ข้าวปลาซาบะย่างซีอิ้ว (ตรา อีซี่โก)",
-    "category": "ready-to-eat",
+    "category": "meal",
     "weightG": 215,
     "priceBaht": 59,
     "kcal": 450,
@@ -338,7 +338,7 @@
   {
     "barcode": "8851351382374",
     "name": "ข้าวหมูย่างเกลือ (ตรา อีซี่โก)",
-    "category": "ready-to-eat",
+    "category": "meal",
     "weightG": 250,
     "priceBaht": 65,
     "kcal": 540,
@@ -352,7 +352,7 @@
   {
     "barcode": "8851351388734",
     "name": "ข้าวเหนียวหมูทอดสไตล์ชาววัง (ตรา อีซี่โก)",
-    "category": "ready-to-eat",
+    "category": "meal",
     "weightG": 125,
     "priceBaht": 32,
     "kcal": 260,
@@ -366,7 +366,7 @@
   {
     "barcode": "8858684522088",
     "name": "ต้มเลือดหมู (ตรา อีซี่โก)",
-    "category": "ready-to-eat",
+    "category": "meal",
     "weightG": 320,
     "priceBaht": 45,
     "kcal": 180,
@@ -380,7 +380,7 @@
   {
     "barcode": "8851351385863",
     "name": "บะหมี่เกี๊ยวหมูแดง (ตรา อีซี่โก)",
-    "category": "ready-to-eat",
+    "category": "meal",
     "weightG": 265,
     "priceBaht": 47,
     "kcal": 430,
@@ -394,7 +394,7 @@
   {
     "barcode": "8851351394360",
     "name": "เกี๊ยวน้ำหมู (ตรา อีซี่โก)",
-    "category": "ready-to-eat",
+    "category": "meal",
     "weightG": 190,
     "priceBaht": null,
     "kcal": 170,
@@ -408,7 +408,7 @@
   {
     "barcode": "8850269481872",
     "name": "ข้าวต้มหมู (ตรา อีซี่โก)",
-    "category": "ready-to-eat",
+    "category": "meal",
     "weightG": 350,
     "priceBaht": 39,
     "kcal": 180,
@@ -422,7 +422,7 @@
   {
     "barcode": "8851351386587",
     "name": "ยำวุ้นเส้นทะเล (ตรา อีซี่โก)",
-    "category": "ready-to-eat",
+    "category": "meal",
     "weightG": 320,
     "priceBaht": 59,
     "kcal": 270,
@@ -436,7 +436,7 @@
   {
     "barcode": "8851351381155",
     "name": "ข้าวกล้องหอมมะลิ (ตรา อีซี่โก)",
-    "category": "ready-to-eat",
+    "category": "meal",
     "weightG": 150,
     "priceBaht": null,
     "kcal": 270,
@@ -450,7 +450,7 @@
   {
     "barcode": "8851351387720",
     "name": "ข้าวญี่ปุ่นผสมข้าวบาร์เลย์ (ตรา อีซี่โก)",
-    "category": "ready-to-eat",
+    "category": "meal",
     "weightG": 175,
     "priceBaht": null,
     "kcal": 310,
@@ -464,7 +464,7 @@
   {
     "barcode": "8851351014091",
     "name": "ขนมจีบหมูไข่เค็ม (ตรา อีซี่โก)",
-    "category": "ready-to-eat",
+    "category": "meal",
     "weightG": 104,
     "priceBaht": null,
     "kcal": 250,
@@ -478,7 +478,7 @@
   {
     "barcode": "8850051017463",
     "name": "จัมโบ้บิ๊กเปาไส้หมูสับไข่เค็ม (ตรา อีซี่เทส)",
-    "category": "ready-to-eat",
+    "category": "meal",
     "weightG": 120,
     "priceBaht": null,
     "kcal": 310,
@@ -492,7 +492,7 @@
   {
     "barcode": "8858867828402",
     "name": "เบอร์ริโต้ซุปเปอร์ชีส (ตรา อีซี่โก)",
-    "category": "ready-to-eat",
+    "category": "meal",
     "weightG": 53,
     "priceBaht": null,
     "kcal": 150,
@@ -506,7 +506,7 @@
   {
     "barcode": "8858867828983",
     "name": "เบอร์ริโต้ฮาวายเอี้ยน (ตรา อีซี่โก)",
-    "category": "ready-to-eat",
+    "category": "meal",
     "weightG": 56,
     "priceBaht": 25,
     "kcal": 120,
@@ -520,7 +520,7 @@
   {
     "barcode": "8851351133389",
     "name": "เบอร์เกอร์หมูซอสสไตล์อิตาเลียน (ตรา อีซี่โก)",
-    "category": "ready-to-eat",
+    "category": "meal",
     "weightG": 109,
     "priceBaht": null,
     "kcal": 280,
@@ -534,7 +534,7 @@
   {
     "barcode": "8858867822202",
     "name": "แซนวิชไส้ทาร์ตไข่ (ตรา อีซี่โก)",
-    "category": "ready-to-eat",
+    "category": "meal",
     "weightG": 115,
     "priceBaht": 35,
     "kcal": 460,
@@ -548,7 +548,7 @@
   {
     "barcode": "8858684516957",
     "name": "โบโลน่าพริกสด สูตรลดโซเดียม (ตรา ซีพี)",
-    "category": "ready-to-eat",
+    "category": "meal",
     "weightG": 120,
     "priceBaht": 36,
     "kcal": 260,
@@ -562,7 +562,7 @@
   {
     "barcode": "8850653196573",
     "name": "อกไก่นุ่ม (ตรา ซีพี ดีไลท์)",
-    "category": "frozen",
+    "category": "meal",
     "weightG": 340,
     "priceBaht": 149,
     "kcal": 360,
@@ -576,7 +576,7 @@
   {
     "barcode": "8850653795066",
     "name": "นักเก็ตไก่ คลาสสิค (ตรา ซีพี)",
-    "category": "frozen",
+    "category": "meal",
     "weightG": 450,
     "priceBaht": 169,
     "kcal": 900,
@@ -590,7 +590,7 @@
   {
     "barcode": "8850653192346",
     "name": "ข้าวผัดไก่เกาหลี (ตรา อีซี่โก)",
-    "category": "ready-to-eat",
+    "category": "meal",
     "weightG": 250,
     "priceBaht": 45,
     "kcal": 460,
@@ -604,7 +604,7 @@
   {
     "barcode": "8850653239256",
     "name": "หมูฮ้อง แช่แข็ง (ตรา ซีพี)",
-    "category": "frozen",
+    "category": "meal",
     "weightG": 230,
     "priceBaht": 149,
     "kcal": 690,
