@@ -1,9 +1,16 @@
+import { useEffect } from 'react';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { PreferenceProvider } from '../preferences';
+import { loadProducts } from '../products';
 import { colors } from '../theme';
 
 export default function RootLayout() {
+  // get the latest products from Supabase when the app opens
+  useEffect(() => {
+    loadProducts();
+  }, []);
+
   return (
     <PreferenceProvider>
       <StatusBar style="dark" />

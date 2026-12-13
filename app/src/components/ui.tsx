@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { getProductImage } from '../productImages';
+import { onlineImageUrl } from '../products';
 import { colors } from '../theme';
 
 export function Button(props: {
@@ -45,17 +47,33 @@ export function Card(props: { children: React.ReactNode; title?: string }) {
   );
 }
 
+// picture built into the app if we have one, otherwise the one in Supabase Storage
 export function ProductImage(props: { barcode: string; size: number }) {
-  const source = getProductImage(props.barcode);
+  const [failedBarcode, setFailedBarcode] = useState<string | null>(null);
   const box = { width: props.size, height: props.size };
-  if (!source) {
+
+  const builtIn = getProductImage(props.barcode);
+  if (builtIn) {
+    return <Image source={builtIn} style={[styles.image, box]} resizeMode="contain" />;
+  }
+
+  const url = onlineImageUrl(props.barcode);
+  if (url && failedBarcode !== props.barcode) {
     return (
-      <View style={[styles.noImage, box]}>
-        <Text style={styles.noImageText}>No picture</Text>
-      </View>
+      <Image
+        source={{ uri: url }}
+        style={[styles.image, box]}
+        resizeMode="contain"
+        onError={() => setFailedBarcode(props.barcode)}
+      />
     );
   }
-  return <Image source={source} style={[styles.image, box]} resizeMode="contain" />;
+
+  return (
+    <View style={[styles.noImage, box]}>
+      <Text style={styles.noImageText}>No picture</Text>
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({

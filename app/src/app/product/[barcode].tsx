@@ -4,7 +4,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Button, Card, Chip, ProductImage } from '../../components/ui';
 import { usePreferences } from '../../preferences';
-import { CATEGORY_LABELS, findProduct, per100g, Product, productsInCategory } from '../../products';
+import { CATEGORY_LABELS, findProduct, per100g, Product, productsInCategory, useProducts } from '../../products';
 import {
   Choice,
   formatRankValue,
@@ -16,6 +16,7 @@ import {
 import { colors } from '../../theme';
 
 export default function ProductScreen() {
+  useProducts(); // redraw when the latest products arrive from Supabase
   const params = useLocalSearchParams<{ barcode: string }>();
   const barcode = Array.isArray(params.barcode) ? params.barcode[0] : params.barcode;
   const product = barcode ? findProduct(barcode) : undefined;

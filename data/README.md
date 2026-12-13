@@ -39,7 +39,7 @@ The app doesn't read `products.csv` directly. After changing the csv or adding/r
 node scripts/build-app-data.mjs
 ```
 
-It makes `app/src/data/products.json` (the products) and `app/src/productImages.ts` (barcode -> picture). Commit those too, so the others get the new data.
+It makes `app/src/data/products.json` (the products), `app/src/productImages.ts` (barcode -> picture) and `supabase/products.sql`. Run `products.sql` in the Supabase SQL Editor so phones get the new data (see `supabase/README.md`), and commit all of them so the others get it too.
 
 If we don't have the barcode yet the file is named `allonline-<item number>.jpg`. The app skips these. Rename it to the barcode when we get it.
 

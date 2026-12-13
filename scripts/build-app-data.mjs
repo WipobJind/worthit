@@ -3,8 +3,9 @@
 // run it again after changing products.csv or adding a picture
 //
 // writes:
-//   app/src/data/products.json  - the products
+//   app/src/data/products.json  - the products (the copy built into the app)
 //   app/src/productImages.ts    - barcode -> picture
+//   supabase/products.sql       - the same products for the Supabase database
 
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -74,6 +75,51 @@ export function getProductImage(barcode: string): ImageSourcePropType | undefine
 `,
 );
 console.log(`${barcodes.length} pictures`);
+
+// sql for supabase: run it in the SQL editor, it replaces every product with the ones in the csv
+
+const sqlText = (value) => (value === null ? 'null' : `'${String(value).replace(/'/g, "''")}'`);
+const sqlNumber = (value) => (Number.isFinite(value) ? String(value) : 'null');
+
+const sqlRows = products.map((p) =>
+  [
+    sqlText(p.barcode),
+    sqlText(p.name),
+    sqlText(p.category),
+    sqlNumber(p.weightG),
+    sqlNumber(p.priceBaht),
+    sqlNumber(p.kcal),
+    sqlNumber(p.proteinG),
+    sqlNumber(p.fatG),
+    sqlNumber(p.carbsG),
+    sqlNumber(p.sugarG),
+    sqlNumber(p.sodiumMg),
+    sqlText(p.source),
+  ].join(', '),
+);
+
+const sql = `-- made by scripts/build-app-data.mjs from data/products.csv, don't edit by hand.
+-- run it in the Supabase SQL editor (after schema.sql). it replaces every product.
+
+begin;
+
+delete from public.products;
+${
+  sqlRows.length === 0
+    ? ''
+    : `
+insert into public.products
+  (barcode, product_name, category, net_weight_g, price_baht, calories_kcal, protein_g, fat_g, carbohydrate_g, sugar_g, sodium_mg, source)
+values
+${sqlRows.map((r) => `  (${r})`).join(',\n')};
+`
+}
+commit;
+`;
+
+mkdirSync(path('../supabase/'), { recursive: true });
+writeFileSync(path('../supabase/products.sql'), sql);
+console.log(`supabase/products.sql written`);
 
 const noPicture = products.filter((p) => !barcodes.includes(p.barcode));
 if (noPicture.length > 0) problems.push(`no picture for: ${noPicture.map((p) => p.barcode).join(', ')}`);
