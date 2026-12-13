@@ -5,6 +5,8 @@
 import { per100g, Product } from './products';
 
 export type PreferenceId = 'protein' | 'proteinPerBaht' | 'calories' | 'fat' | 'sugar' | 'sodium';
+export type Choice = PreferenceId | 'custom';
+export type Weights = Record<PreferenceId, number>;
 
 type Preference = {
   label: string;
@@ -61,10 +63,12 @@ export const PREFERENCES: Record<PreferenceId, Preference> = {
 
 export const PREFERENCE_IDS = Object.keys(PREFERENCES) as PreferenceId[];
 
+export const MAX_WEIGHT = 5;
+
 export type RankedItem = {
   product: Product;
   rank: number; // 1 = best, same value = same rank
-  value: number; // the measured value
+  value: number; // the measured value, or the 0-100 score for custom
 };
 
 export type Ranking = {
@@ -72,7 +76,11 @@ export type Ranking = {
   notRanked: Product[]; // missing a value we need
 };
 
-export function rankProducts(products: Product[], id: PreferenceId): Ranking {
+export function rankProducts(products: Product[], choice: Choice, weights: Weights): Ranking {
+  return choice === 'custom' ? rankCustom(products, weights) : rankSingle(products, choice);
+}
+
+function rankSingle(products: Product[], id: PreferenceId): Ranking {
   const pref = PREFERENCES[id];
   const scored: Scored[] = [];
   const notRanked: Product[] = [];
@@ -84,6 +92,46 @@ export function rankProducts(products: Product[], id: PreferenceId): Ranking {
       scored.push({ product, value, goodness: pref.better === 'higher' ? value : -value });
     }
   }
+  return { items: assignRanks(scored), notRanked };
+}
+
+// custom priorities: scale each chosen preference from 0 (worst) to 1 (best)
+// among these products, then take the average using the user's weights.
+function rankCustom(products: Product[], weights: Weights): Ranking {
+  const chosen = PREFERENCE_IDS.filter((id) => weights[id] > 0);
+  if (chosen.length === 0) return { items: [], notRanked: [] };
+
+  const eligible: { product: Product; values: number[] }[] = [];
+  const notRanked: Product[] = [];
+  for (const product of products) {
+    const values = chosen.map((id) => PREFERENCES[id].value(product));
+    if (values.some((v) => v === null || !Number.isFinite(v))) {
+      notRanked.push(product);
+    } else {
+      eligible.push({ product, values: values as number[] });
+    }
+  }
+
+  const ranges = chosen.map((_, i) => {
+    const all = eligible.map((e) => e.values[i]);
+    return { min: Math.min(...all), max: Math.max(...all) };
+  });
+  const totalWeight = chosen.reduce((sum, id) => sum + weights[id], 0);
+
+  const scored = eligible.map(({ product, values }) => {
+    let sum = 0;
+    chosen.forEach((id, i) => {
+      const { min, max } = ranges[i];
+      let scaled = 1; // everyone has the same value
+      if (max > min) {
+        scaled = PREFERENCES[id].better === 'higher' ? (values[i] - min) / (max - min) : (max - values[i]) / (max - min);
+      }
+      sum += weights[id] * scaled;
+    });
+    const score = (sum / totalWeight) * 100;
+    return { product, value: score, goodness: score };
+  });
+
   return { items: assignRanks(scored), notRanked };
 }
 
@@ -100,7 +148,8 @@ function assignRanks(scored: Scored[]): RankedItem[] {
   }));
 }
 
-export function formatRankValue(id: PreferenceId, value: number): string {
-  const pref = PREFERENCES[id];
+export function formatRankValue(choice: Choice, value: number): string {
+  if (choice === 'custom') return `score ${Math.round(value)}`;
+  const pref = PREFERENCES[choice];
   return `${value.toFixed(pref.decimals)} ${pref.unit}`;
 }

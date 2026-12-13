@@ -5,7 +5,14 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Button, Card, Chip, ProductImage } from '../../components/ui';
 import { usePreferences } from '../../preferences';
 import { CATEGORY_LABELS, findProduct, per100g, Product, productsInCategory } from '../../products';
-import { formatRankValue, PREFERENCE_IDS, PREFERENCES, rankProducts } from '../../ranking';
+import {
+  Choice,
+  formatRankValue,
+  MAX_WEIGHT,
+  PREFERENCE_IDS,
+  PREFERENCES,
+  rankProducts,
+} from '../../ranking';
 import { colors } from '../../theme';
 
 export default function ProductScreen() {
@@ -94,21 +101,45 @@ function NutritionCard({ product }: { product: Product }) {
 }
 
 function PreferenceCard() {
-  const { choice, setChoice } = usePreferences();
+  const { choice, setChoice, weights, setWeight } = usePreferences();
+  const choices: Choice[] = [...PREFERENCE_IDS, 'custom'];
 
   return (
     <Card title="What matters to you?">
       <View style={styles.chipRow}>
-        {PREFERENCE_IDS.map((id) => (
-          <Chip key={id} label={PREFERENCES[id].label} selected={choice === id} onPress={() => setChoice(id)} />
+        {choices.map((c) => (
+          <Chip
+            key={c}
+            label={c === 'custom' ? 'Custom priorities' : PREFERENCES[c].label}
+            selected={choice === c}
+            onPress={() => setChoice(c)}
+          />
         ))}
       </View>
+
+      {choice === 'custom' ? (
+        <View style={styles.weights}>
+          <Text style={styles.small}>How much does each one matter? 0 = not at all, {MAX_WEIGHT} = a lot.</Text>
+          {PREFERENCE_IDS.map((id) => (
+            <View key={id} style={styles.weightRow}>
+              <Text style={styles.weightLabel}>{PREFERENCES[id].label}</Text>
+              <Pressable style={styles.stepButton} onPress={() => setWeight(id, weights[id] - 1)}>
+                <Text style={styles.stepText}>−</Text>
+              </Pressable>
+              <Text style={styles.weightValue}>{weights[id]}</Text>
+              <Pressable style={styles.stepButton} onPress={() => setWeight(id, weights[id] + 1)}>
+                <Text style={styles.stepText}>+</Text>
+              </Pressable>
+            </View>
+          ))}
+        </View>
+      ) : null}
     </Card>
   );
 }
 
 function RankingCard({ product }: { product: Product }) {
-  const { choice } = usePreferences();
+  const { choice, weights } = usePreferences();
   const router = useRouter();
 
   if (!product.category) {
@@ -120,12 +151,14 @@ function RankingCard({ product }: { product: Product }) {
   }
 
   const categoryLabel = CATEGORY_LABELS[product.category].toLowerCase();
-  const ranking = rankProducts(productsInCategory(product.category), choice);
+  const ranking = rankProducts(productsInCategory(product.category), choice, weights);
   const mine = ranking.items.find((item) => item.product.barcode === product.barcode);
-  const choiceLabel = PREFERENCES[choice].label.toLowerCase();
+  const choiceLabel = choice === 'custom' ? 'your custom priorities' : PREFERENCES[choice].label.toLowerCase();
 
   let summary;
-  if (!mine) {
+  if (choice === 'custom' && ranking.items.length === 0 && ranking.notRanked.length === 0) {
+    summary = <Text style={styles.muted}>Give at least one priority a number above 0.</Text>;
+  } else if (!mine) {
     summary = (
       <Text style={styles.muted}>
         We can't rank this product for {choiceLabel} because some of its data is missing.
@@ -177,9 +210,11 @@ function RankingCard({ product }: { product: Product }) {
       ) : null}
 
       <Text style={styles.small}>
-        {choice === 'proteinPerBaht'
-          ? `Compared with other ${categoryLabel} products: grams of protein in the pack divided by the price.`
-          : `Compared with other ${categoryLabel} products, per 100 g.`}
+        {choice === 'custom'
+          ? `Compared with other ${categoryLabel} products. Each priority is scaled from 0 (worst) to 1 (best) among these products, then averaged with your numbers. Score is out of 100.`
+          : choice === 'proteinPerBaht'
+            ? `Compared with other ${categoryLabel} products: grams of protein in the pack divided by the price.`
+            : `Compared with other ${categoryLabel} products, per 100 g.`}
       </Text>
     </Card>
   );
@@ -263,6 +298,41 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 8,
+  },
+  weights: {
+    gap: 8,
+    marginTop: 4,
+  },
+  weightRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  weightLabel: {
+    flex: 1,
+    fontSize: 15,
+    color: colors.text,
+  },
+  stepButton: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: colors.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  stepText: {
+    fontSize: 20,
+    color: colors.primary,
+    fontWeight: '600',
+  },
+  weightValue: {
+    width: 20,
+    textAlign: 'center',
+    fontSize: 16,
+    fontWeight: '700',
+    color: colors.text,
   },
   summary: {
     flexDirection: 'row',
