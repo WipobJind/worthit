@@ -11,7 +11,7 @@ type PreferenceState = {
 const PreferenceContext = createContext<PreferenceState | null>(null);
 
 export function PreferenceProvider({ children }: { children: ReactNode }) {
-  const [choice, setChoice] = useState<PreferenceId>('proteinPerBaht');
+  const [choice, setChoice] = useState<PreferenceId>('protein');
 
   return (
     <PreferenceContext.Provider value={{ choice, setChoice }}>

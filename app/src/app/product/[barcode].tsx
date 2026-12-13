@@ -1,16 +1,12 @@
 // product screen: picture, nutrition, price, and how it ranks against similar products
-// only protein per baht is ranked for now, the other preferences come next
 
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Button, Card, Chip, ProductImage } from '../../components/ui';
 import { usePreferences } from '../../preferences';
 import { CATEGORY_LABELS, findProduct, per100g, Product, productsInCategory } from '../../products';
-import { formatRankValue, PreferenceId, PREFERENCE_IDS, PREFERENCES, rankProducts } from '../../ranking';
+import { formatRankValue, PREFERENCE_IDS, PREFERENCES, rankProducts } from '../../ranking';
 import { colors } from '../../theme';
-
-// preferences that already show a ranking
-const READY: PreferenceId[] = ['proteinPerBaht'];
 
 export default function ProductScreen() {
   const params = useLocalSearchParams<{ barcode: string }>();
@@ -119,14 +115,6 @@ function RankingCard({ product }: { product: Product }) {
     return (
       <Card title="Ranking">
         <Text style={styles.muted}>This product has no category yet, so we can't compare it with others.</Text>
-      </Card>
-    );
-  }
-
-  if (!READY.includes(choice)) {
-    return (
-      <Card title="How it ranks">
-        <Text style={styles.muted}>Not ready yet.</Text>
       </Card>
     );
   }
