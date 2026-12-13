@@ -115,6 +115,9 @@ export default function ScanScreen() {
             <View style={styles.flex}>
               <Button label="Type barcode" variant="secondary" onPress={() => router.push('/enter')} />
             </View>
+            <View style={styles.flex}>
+              <Button label="All products" variant="secondary" onPress={() => router.push('/products')} />
+            </View>
           </View>
         )}
       </View>

@@ -26,6 +26,7 @@ export default function RootLayout() {
       >
         <Stack.Screen name="index" options={{ headerShown: false }} />
         <Stack.Screen name="product/[barcode]" options={{ title: 'Product' }} />
+        <Stack.Screen name="products" options={{ title: 'All products' }} />
         <Stack.Screen name="enter" options={{ title: 'Type barcode' }} />
       </Stack>
     </PreferenceProvider>

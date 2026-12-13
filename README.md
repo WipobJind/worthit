@@ -24,6 +24,7 @@ For the online database, put the `.env` file (from the group chat) in the `app` 
 ## Using the app
 
 - Scan a barcode, or tap **Type barcode** if the camera can't read it.
+- Tap **All products** to open any product without having the package.
 - On a product, pick what matters to you (high protein, low sugar...) to see how it ranks against similar products. **Custom priorities** lets you mix them.
 
 ## Changing the data
